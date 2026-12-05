@@ -1,0 +1,6 @@
+'MathLab.LTIGap.positive_periodic_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathLab.LTIGap.exact_periodic_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathLab.LTIGap.window_feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathLab.LTIGap.local_generator_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathLab.LTIGap.isolated_defects_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathLab.LTIGap.clock_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,60 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Failure of Exact Periodic-Gap Convergence for the Local Translation-Invariant SDP Hierarchy}
+\author{MathLab research note\\Release contact: Govind Ramanan}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The hierarchy of Rai, Kull, Emonts, Tura, Schuch and Baccari provides lower bounds on periodic spin-chain gaps. We construct, for each integer $q\ge3$, a commuting frustration-free chain with local dimension $q$ and periodic gap $1$ on every ring of length at least $q$. The certificate value at every locality is $1/q$. This answers the unrestricted exact-convergence question in the negative. The diagonal certificate problem and periodic spectrum calculation are formalized in Lean.
+\end{abstract}
+
+\section{The question and the counterexample}
+Rai et al. \cite{rai} ask in Section~5 whether their local translation-invariant semidefinite hierarchy always detects a positive gap, and whether its certified values always converge to the true gap. We address the second question, for the periodic thermodynamic gap in their Eq.~(13). Throughout, a finite periodic gap is the least strictly positive eigenvalue of the unnormalized ring Hamiltonian.
+
+Let $q\ge3$. Use a local basis indexed by $\mathbb Z/q\mathbb Z$ and define the diagonal interaction on consecutive sites by
+\[
+ h(a,b)=
+ \begin{cases}
+ 0 & b=a,\\
+ 1/q & b=a+1,\\
+ 1 & \text{otherwise}.
+ \end{cases}
+\]
+This positive nearest-neighbor interaction is frustration free and has norm one. Its translates commute.
+
+\begin{theorem}
+If $N\ge q$, the periodic Hamiltonian on $N$ sites has gap one. At every admissible locality, its local translation-invariant SDP has optimum $1/q$.
+\end{theorem}
+
+\begin{proof}
+The energy of a basis word on the ring is the sum of its $N$ bond energies, including the closing bond. A bond of cost one already pays the claimed lower bound. If all costs are zero or $1/q$, each positive bond advances the color by one. The number of advances is a multiple of $q$, because the colors return to their starting point. Every positive energy is therefore at least one. Visiting the $q$ colors once in cyclic order and repeating the final color to fill the ring realizes exactly $q$ advances and energy one.
+
+For the SDP, write $n$ for the number of sites in its support window, and $R$ for the number of retained positive bond offsets. The diagonal of the generating term in Eqs.~(9)--(12) is
+\[
+ h_0\Bigl(h_0+2\sum_{j=1}^R h_j-\delta\Bigr)
+\]
+plus the difference of the same local correction evaluated on the suffix and prefix of length $n-1$. Our argument allows every $0\le R\le n-2$ and thus covers the offset cutoffs in Eqs.~(4), (9) and (17). Taking the diagonal of any positive semidefinite certificate gives nonnegative entries. Taking the diagonal commutes with the two endpoint embeddings of the Hermitian correction, so optimizing over real diagonal corrections is equivalent to optimizing over arbitrary Hermitian corrections for this interaction.
+
+For $\delta=1/q$, the displayed expression is nonnegative with correction zero, since a positive $h_0$ is at least $1/q$. For the upper bound, fix a color $a$ and consider the $n-1$ windows with $k$ copies of $a$, followed by $n-k$ copies of $a+1$, for $1\le k\le n-1$. Each has exactly one advancing bond. The generating expression is zero unless $k=1$, when it is $(1/q)(1/q-\delta)$. Summing over $k$ telescopes the correction to its value on the constant $a+1$ window minus its value on the constant $a$ window. Summing again over $a$ cancels these endpoint values. Nonnegativity forces $(1/q-\delta)\ge0$, establishing the matching upper bound.
+\end{proof}
+
+\section{Scope and verification}
+The ground space is spanned by the constant product vectors, so its dimension is $q$. The example certifies a positive gap at the first level and leaves open general eventual detection and exact convergence for chains with a unique injective matrix-product ground state. The fraction of the periodic gap certified by this hierarchy can be arbitrarily small across the family as $q$ increases.
+
+An independent AI reconstruction gives the same separation mechanism for the standard ferromagnetic Ising projector. Its periodic gap is two, because domain walls occur in pairs, and the local optimum is one. The elementary Ising spectrum is established background. For the all-level result, the key additional fact is that local consistency admits isolated walls, whereas periodic configurations satisfy a global congruence. Our search found no primary reference stating the clock-family separation for this hierarchy. Priority remains provisional. Rao's convergent finite-qubit hierarchy \cite{rao} is a different construction.
+
+The Lean result proves the minimum of the positive periodic energy values and the maximum of the real diagonal feasible bounds in a single theorem. The passage from the original Hermitian SDP to its real diagonal form is the written argument above. The archive includes exact finite controls and a pinned replay. Govind Ramanan directed the research and verification workflow. AI agents contributed substantively to discovery, proof, independent reconstruction and formal verification. No independent human peer review is documented.
+
+\begin{thebibliography}{2}
+\bibitem{rai} K. S. Rai, I. Kull, P. Emonts, J. Tura, N. Schuch and F. Baccari,
+A hierarchy of spectral gap certificates for frustration-free spin systems,
+\emph{Quantum} 10, 2065 (2026).
+\href{https://doi.org/10.22331/q-2026-04-13-2065}{doi:10.22331/q-2026-04-13-2065}.
+\bibitem{rao} S. Rao, A convergent hierarchy of spectral gap certificates for qubit Hamiltonians,
+\href{https://arxiv.org/abs/2510.08427}{arXiv:2510.08427}.
+\end{thebibliography}
+\end{document}
