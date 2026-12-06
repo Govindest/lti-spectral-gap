@@ -9,7 +9,7 @@
 \maketitle
 
 \begin{abstract}
-The hierarchy of Rai, Kull, Emonts, Tura, Schuch and Baccari provides lower bounds on periodic spin-chain gaps. We construct, for each integer $q\ge3$, a commuting frustration-free chain with local dimension $q$ and periodic gap $1$ on every ring of length at least $q$. The certificate value at every locality is $1/q$. This answers the unrestricted exact-convergence question in the negative. The diagonal certificate problem and periodic spectrum calculation are formalized in Lean.
+The hierarchy of Rai, Kull, Emonts, Tura, Schuch and Baccari provides lower bounds on periodic spin-chain gaps. We construct, for each integer $q\ge3$, a commuting frustration-free chain with local dimension $q$ and periodic gap $1$ on every ring of length at least $q$. The certificate value at every locality is $1/q$. This answers the unrestricted exact-convergence question in the negative. Lean verifies the periodic spectrum over complex vectors, the full local SDP with arbitrary Hermitian corrections, and the strict inequality of the two limits.
 \end{abstract}
 
 \section{The question and the counterexample}
@@ -47,14 +47,35 @@ The ground space is spanned by the constant product vectors, so its dimension is
 
 An independent AI reconstruction gives the same separation mechanism for the standard ferromagnetic Ising projector. Its periodic gap is two, because domain walls occur in pairs, and the local optimum is one. The elementary Ising spectrum is established background. For the all-level result, the key additional fact is that local consistency admits isolated walls, whereas periodic configurations satisfy a global congruence. Our search found no primary reference stating the clock-family separation for this hierarchy. Priority remains provisional. Rao's convergent finite-qubit hierarchy \cite{rao} is a different construction.
 
-The Lean result proves the minimum of the positive periodic energy values and the maximum of the real diagonal feasible bounds in a single theorem. The passage from the original Hermitian SDP to its real diagonal form is the written argument above. The archive includes exact finite controls and a pinned replay. Govind Ramanan directed the research and verification workflow. AI agents contributed substantively to discovery, proof, independent reconstruction and formal verification. No independent human peer review is documented.
+The Lean development proves both exact values in the real diagonal model, the equivalence with the full Hermitian positive-semidefinite constraint, and equality of the periodic complex eigenvalue set with the diagonal energy set. Its combined complex theorem uses only standard Lean axioms. The archive includes exact finite controls and a pinned replay. Govind Ramanan directed the research and verification workflow. AI agents contributed substantively to discovery, proof, independent reconstruction and formal verification. No independent human peer review is documented.
 
-\begin{thebibliography}{2}
+\section{Finite exactness with a unique commuting ground state}
+
+Let a positive translation-invariant nearest-neighbor interaction have commuting translates and a unique zero-energy ground state on every sufficiently large periodic ring. Assume some positive energy occurs. Then the periodic gap stabilizes and the local hierarchy reaches it at a finite level.
+
+The Bravyi--Vyalyi decomposition \cite{bv} splits each site as a direct sum of tensor products of incoming and outgoing factors. A bond on a fixed ordered pair of sectors acts on its two corresponding factors. Draw one directed edge for each eigenvector of each sector-pair bond, with its eigenvalue as its weight. On a ring the factors used by distinct bonds are disjoint. The simultaneous eigenbasis is indexed by labelled closed walks in this graph. For an open window the same description holds with two unused endpoint factors.
+
+A simple directed cycle of zero cost yields zero-energy periodic states by repetition on sufficiently large multiples of its length. A cycle of length above one yields different sector sequences by rotation. Multiple zero loops or multiplicity at a zero loop likewise yield orthogonal states. Uniqueness and frustration freeness therefore force exactly one zero cycle, a single loop at a vertex we call zero. Every sector pair supports at least one bond eigenvector. Thus some positive-cost closed walk visits zero. Let $\Delta$ be its least positive possible cost and let $\alpha>0$ be the least positive edge weight. Such a minimum is attained because below a fixed bound there are finitely many sums of positive weights. A walk avoiding zero costs at least $\alpha\lfloor N/d\rfloor$ at length $N$, where $d$ is the number of sectors, since $d$ consecutive zero-cost edges avoiding zero would contain a zero cycle. Padding a minimizing walk by zero loops proves the eventual gap equals $\Delta$.
+
+Take $t\ge d\lceil \Delta/\alpha\rceil$. In an open window of $2t+2$ sites, form
+\[
+  G=h_t\left(\sum_{j=0}^{2t} h_j-\Delta I\right).
+\]
+A simultaneous bond eigenvector with positive central bond weight either visits zero on both sides, giving a positive closed walk containing that edge, or has $t$ edges avoiding zero on one side. In both cases the window costs at least $\Delta$, so $G$ is positive semidefinite. Choose an admissible hierarchy level retaining $r\ge2t$ forward offsets and add the positive terms $2h_0h_k$ for $t<k\le r$ to $G$. Let $T$ denote one-site translation, $A=h_0^2-\Delta h_0$, and $P_k=h_0h_k$. The difference from the canonical generator is
+\[
+  (T^t-I)A + \sum_{k=1}^t \bigl[(T^{t-k}-I)+(T^t-I)\bigr]P_k.
+\]
+Every term is an overlap correction because $T^s-I=(T-I)\sum_{j=0}^{s-1}T^j$, with the empty sum for $s=0$. The overlap variable fits in the window with the final site removed. The displayed positive certificate reaches $\Delta$, and the general periodic soundness inequality bounds any feasible value by $\Delta$.
+
+This section has an independent AI proof audit. It is a written theorem. The Lean modules in this package verify the separate clock counterexample through the complex matrix statement.
+
+\begin{thebibliography}{3}
 \bibitem{rai} K. S. Rai, I. Kull, P. Emonts, J. Tura, N. Schuch and F. Baccari,
 A hierarchy of spectral gap certificates for frustration-free spin systems,
 \emph{Quantum} 10, 2065 (2026).
 \href{https://doi.org/10.22331/q-2026-04-13-2065}{doi:10.22331/q-2026-04-13-2065}.
 \bibitem{rao} S. Rao, A convergent hierarchy of spectral gap certificates for qubit Hamiltonians,
 \href{https://arxiv.org/abs/2510.08427}{arXiv:2510.08427}.
+\bibitem{bv} S. Bravyi and M. Vyalyi, Commutative version of the $k$-local Hamiltonian problem and common eigenspace problem, \href{https://arxiv.org/abs/quant-ph/0308021}{arXiv:quant-ph/0308021}.
 \end{thebibliography}
 \end{document}

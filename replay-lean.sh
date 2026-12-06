@@ -11,5 +11,7 @@ cp "$here"/lean/*.lean "$scratch/"
     lean -o PeriodicAttainment.olean PeriodicAttainment.lean
     lean -o WindowHierarchy.olean WindowHierarchy.lean
     lean CertificateAlgebra.lean
-    lean ClockCounterexample.lean' replay "$scratch"
+    lean -o ClockCounterexample.olean ClockCounterexample.lean
+    lean -o HermitianSDP.olean HermitianSDP.lean
+    lean SourceConvergence.lean' replay "$scratch"
 )

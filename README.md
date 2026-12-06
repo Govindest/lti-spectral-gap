@@ -4,9 +4,11 @@ For every integer q ≥ 3, a translation-invariant, nearest-neighbor, frustratio
 
 - [Manuscript](manuscript.pdf)
 - [Source-statement and priority audit](SOURCE_AND_PRIORITY.md)
-- [Combined Lean theorem](lean/ClockCounterexample.lean)
+- [Combined Hermitian theorem](lean/HermitianSDP.lean)
+- [Section 5 limit statement](lean/SourceConvergence.lean)
+- [Commuting unique-state theorem](COMMUTING_UNIQUE.md)
 
-The real diagonal model is formalized in Lean 4.36, with a written equivalence between that model and the full Hermitian SDP for these interactions. The independent AI reviewer reconstructed the Ising obstruction. The priority assessment for the all-level clock family is provisional. No independent human peer review is documented.
+Lean 4.36 checks the diagonal model and the bridge to the full complex Hermitian SDP. The limit statement uses the infimum of the positive periodic spectrum and the supremum of the feasible Hermitian bounds. A separate independently audited written theorem proves finite exact convergence in the commuting unique-ground-state regime. The independent AI reviewer reconstructed the Ising obstruction. The priority assessment for the all-level clock family is provisional. No independent human peer review is documented.
 
 ## Replay
 

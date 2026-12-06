@@ -4,3 +4,7 @@
 'MathLab.LTIGap.local_generator_nonnegative' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathLab.LTIGap.isolated_defects_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
 'MathLab.LTIGap.clock_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathLab.LTIGap.HermitianSDP.feasible_iff_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathLab.LTIGap.HermitianSDP.physicalSpectrum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathLab.LTIGap.HermitianSDP.clock_counterexample_hermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MathLab.LTIGap.SourceConvergence.different_limits' depends on axioms: [propext, Classical.choice, Quot.sound]
