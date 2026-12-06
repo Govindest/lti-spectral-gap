@@ -1,0 +1,64 @@
+version: v0.4
+project:
+  name: Failure of exact periodic spectral-gap convergence
+  description: >-
+    For every integer q at least three, a frustration-free nearest-neighbour
+    q-colour clock chain has periodic gap one on all rings of length at least
+    q. The local translation-invariant gap SDP has exact value 1/q at every
+    admissible locality, even with arbitrary Hermitian corrections. Both
+    statements and their unequal limits are verified over the complex numbers.
+    This answers the unrestricted exact-convergence question in Rai et al.,
+    Section 5. The distinct question of general positive-gap detection is open.
+  authors: [Govind Ramanan]
+  responsible_maintainers: [Govind Ramanan]
+  license: Apache-2.0
+classification:
+  arxiv: [math-ph, quant-ph]
+sources:
+  - title: Failure of exact periodic-gap convergence for the local translation-invariant SDP hierarchy
+    type: other
+    id: https://github.com/Govindest/lti-spectral-gap/releases/tag/v0.2.0
+    relationship: formalizes
+  - title: A hierarchy of spectral gap certificates for frustration-free spin systems
+    type: paper
+    id: https://doi.org/10.22331/q-2026-04-13-2065
+    relationship: adapts
+    note: Section 5 poses the exact-convergence question. Sections 2 and 3 supply the periodic-gap and local SDP definitions.
+status:
+  scope: Exact finite clock-family values and their limiting discrepancy, including both contiguous forward cutoff conventions.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      models: [OpenAI Codex, OpenAI research-controller models]
+      framework: MathLab and Codex
+      tool_setup: Lean, pinned Mathlib and exact Python controls
+  notes: >-
+    Govind Ramanan directs MathLab and takes responsibility for this Lean
+    formalization. AI agents contributed substantively to mathematical
+    discovery, proofs, independent reconstruction, computation, Lean
+    formalization, and verification.
+fidelity:
+  divergences: >-
+    The compared theorem isolates the exact-convergence question and verifies
+    an explicit counterexample family. The cutoffs may vary arbitrarily within
+    the window, which includes both source conventions. The finite positive
+    gap detection conjecture for general chains, and the separate written
+    commuting unique-ground-state result, are outside the compared declarations.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: Independent AI reconstruction covers the Ising mechanism. Exact integer replays and pinned Lean checks cover the expanded clock family. Priority is provisional. No human peer review is documented.
+alignment:
+  namespace: MathLab.LTIGap
+  statements:
+    - lean: MathLab.LTIGap.HermitianSDP.clock_counterexample_hermitian
+      module: Solution
+      source: Rai et al. Sections 2 and 3, exact clock-family values
+      status: proved
+    - lean: MathLab.LTIGap.SourceConvergence.different_limits
+      module: Solution
+      source: Rai et al. Section 5, unrestricted exact convergence question
+      status: proved

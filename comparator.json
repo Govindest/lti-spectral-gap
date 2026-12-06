@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MathLab.LTIGap.HermitianSDP.clock_counterexample_hermitian",
+    "MathLab.LTIGap.SourceConvergence.different_limits"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
