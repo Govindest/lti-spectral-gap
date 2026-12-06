@@ -21,10 +21,10 @@ def bond (q : ℕ) (a b : ZMod q) : ℝ :=
   if a = b then 0 else if b = a+1 then (q : ℝ)⁻¹ else 1
 
 def firstWindow {q n : ℕ} (w : Fin (n+2) → ZMod q) : Fin (n+1) → ZMod q :=
-  fun i => w ⟨i.val, by omega⟩
+  fun i => w i.castSucc
 
 def lastWindow {q n : ℕ} (w : Fin (n+2) → ZMod q) : Fin (n+1) → ZMod q :=
-  fun i => w ⟨i.val+1, by omega⟩
+  fun i => w i.succ
 
 end
 end MathLab.LTIGap
@@ -46,13 +46,14 @@ def embed {α β γ : Type*} [DecidableEq γ] (rest : α → β) (site : α → 
 
 def windowBond {q n : ℕ} (j : ℕ) (hj : j ≤ n) :
     Matrix (Words q (n+2)) (Words q (n+2)) ℂ :=
-  localBond ⟨j, by omega⟩ ⟨j+1, by omega⟩
+  let i : Fin (n+1) := ⟨j, Nat.lt_succ_of_le hj⟩
+  localBond i.castSucc i.succ
 
 def matrixGenerator {q n : ℕ} [NeZero q] (R : ℕ) (hR : R ≤ n) (δ : ℝ) :
     Matrix (Words q (n+2)) (Words q (n+2)) ℂ :=
   let H := windowBond (q := q) 0 (Nat.zero_le n)
   H * H + (∑ j : Fin R,
-    let K : Matrix (Words q (n+2)) (Words q (n+2)) ℂ := windowBond (q := q) (j.val+1) (by have := j.isLt; omega)
+    let K : Matrix (Words q (n+2)) (Words q (n+2)) ℂ := windowBond (q := q) (j.val+1) ((Nat.succ_le_of_lt j.isLt).trans hR)
     H * K + K * H) - (δ : ℂ) • H
 
 def frontSite {q n : ℕ} (w : Words q (n+2)) : ZMod q := w 0

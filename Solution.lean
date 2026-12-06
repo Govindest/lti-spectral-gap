@@ -120,10 +120,10 @@ def splitWord {q m : ℕ} (a : ZMod q) (k : ℕ) : Fin m → ZMod q :=
   fun i => if i.val < k then a else a+1
 
 def firstWindow {q n : ℕ} (w : Fin (n+2) → ZMod q) : Fin (n+1) → ZMod q :=
-  fun i => w ⟨i.val, by omega⟩
+  fun i => w i.castSucc
 
 def lastWindow {q n : ℕ} (w : Fin (n+2) → ZMod q) : Fin (n+1) → ZMod q :=
-  fun i => w ⟨i.val+1, by omega⟩
+  fun i => w i.succ
 
 def generator {q n : ℕ} (w : Fin (n+2) → ZMod q) (R : ℕ) (hR : R ≤ n)
     (δ : ℝ) : ℝ :=
@@ -336,14 +336,15 @@ theorem embed_diagonal {α β γ : Type*} [DecidableEq α] [DecidableEq β] [Dec
 
 def windowBond {q n : ℕ} (j : ℕ) (hj : j ≤ n) :
     Matrix (Words q (n+2)) (Words q (n+2)) ℂ :=
-  localBond ⟨j, by omega⟩ ⟨j+1, by omega⟩
+  let i : Fin (n+1) := ⟨j, Nat.lt_succ_of_le hj⟩
+  localBond i.castSucc i.succ
 
 /-- The matrix generator is the square and anticommutator formula in Eq. (9). -/
 def matrixGenerator {q n : ℕ} [NeZero q] (R : ℕ) (hR : R ≤ n) (δ : ℝ) :
     Matrix (Words q (n+2)) (Words q (n+2)) ℂ :=
   let H := windowBond (q := q) 0 (Nat.zero_le n)
   H * H + (∑ j : Fin R,
-    let K : Matrix (Words q (n+2)) (Words q (n+2)) ℂ := windowBond (q := q) (j.val+1) (by have := j.isLt; omega)
+    let K : Matrix (Words q (n+2)) (Words q (n+2)) ℂ := windowBond (q := q) (j.val+1) ((Nat.succ_le_of_lt j.isLt).trans hR)
     H * K + K * H) - (δ : ℂ) • H
 
 theorem matrixGenerator_eq {q n R : ℕ} [NeZero q] (hR : R ≤ n) (δ : ℝ) :
