@@ -336,8 +336,8 @@ theorem embed_diagonal {α β γ : Type*} [DecidableEq α] [DecidableEq β] [Dec
 
 def windowBond {q n : ℕ} (j : ℕ) (hj : j ≤ n) :
     Matrix (Words q (n+2)) (Words q (n+2)) ℂ :=
-  let i : Fin (n+1) := ⟨j, Nat.lt_succ_of_le hj⟩
-  localBond i.castSucc i.succ
+  localBond ⟨j, Nat.lt_succ_of_le (hj.trans (Nat.le_succ n))⟩
+    ⟨j+1, Nat.succ_lt_succ (Nat.lt_succ_of_le hj)⟩
 
 /-- The matrix generator is the square and anticommutator formula in Eq. (9). -/
 def matrixGenerator {q n : ℕ} [NeZero q] (R : ℕ) (hR : R ≤ n) (δ : ℝ) :
